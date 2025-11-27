@@ -1,13 +1,13 @@
-import express from "express";
-import { 
+const express = require('express');
+const {
     getAllProduct,
     getProductById,
     createProduct,
     updateProduct,
     deleteProduct
-} from "../controllers/product.controller.js";
+} = require('../controllers/product.controller.js');
 
-import { authBearer } from "../middlewares/auth.middleware.js";
+const { authBearer } = require('../middlewares/auth.middleware.js');
 
 const router = express.Router();
 
@@ -20,4 +20,4 @@ router.post("/", authBearer, createProduct);
 router.put("/:id", authBearer, updateProduct);
 router.delete("/:id", authBearer, deleteProduct);
 
-export default router;
+module.exports = router;
